@@ -1,0 +1,872 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<link rel="icon" href="data:,">
+<title>Spanish Daily Challenge</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Nunito:wght@400;700;800;900&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#f7fbf3; --card:#ffffff; --ink:#243b1e; --muted:#64755e; --line:#dce8d2;
+  --green:#58cc02; --green-dark:#46a302; --green-soft:#e5f7d5;
+  --blue:#1cb0f6; --blue-dark:#1899d6; --blue-soft:#ddf4ff;
+  --yellow:#ffc800; --yellow-soft:#fff3c4;
+  --red:#ff4b4b; --red-soft:#ffdfe0;
+  --purple:#ce82ff; --orange:#ff9600;
+  --shadow:0 4px 0 rgba(36,59,30,.14);
+}
+@media (prefers-color-scheme:dark){
+  :root{
+    --bg:#131f10; --card:#1d2d19; --ink:#eef7e6; --muted:#a9bda0; --line:#33482c;
+    --green-soft:#29471d; --blue-soft:#17394a; --yellow-soft:#4a3d10; --red-soft:#4d2020;
+    --shadow:0 4px 0 rgba(0,0,0,.35);
+  }
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  margin:0; background:var(--bg); color:var(--ink);
+  font-family:"Nunito",system-ui,-apple-system,"Segoe UI",sans-serif;
+  padding-bottom:max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px));
+}
+button,input{font:inherit}
+button{min-height:48px;cursor:pointer}
+.wrap{max-width:780px;margin:0 auto;padding:20px 16px 56px}
+.hero{text-align:center;padding:18px 6px 8px}
+.flag{display:flex;justify-content:center;gap:0;margin:0 auto 14px;width:72px;height:48px;border-radius:10px;overflow:hidden;box-shadow:var(--shadow)}
+.flag span{flex:1}
+.flag .r{background:#aa151b;flex:.7}.flag .y{background:#f1bf00;flex:1.6}
+h1{font-size:clamp(2rem,7vw,3.1rem);line-height:1.05;margin:0 0 8px;font-weight:900;letter-spacing:-.02em}
+.hero p{color:var(--muted);font-size:1.08rem;font-weight:700;margin:0 auto;max-width:34rem}
+.date-line{margin-top:14px;font-weight:900;color:var(--green-dark)}
+@media (prefers-color-scheme:dark){.date-line{color:var(--green)}}
+.card{background:var(--card);border:2px solid var(--line);border-radius:24px;padding:22px;box-shadow:var(--shadow);margin-top:20px}
+.start-card{text-align:center}
+.mix{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin:16px 0 20px}
+.chip{border-radius:999px;padding:8px 14px;font-weight:900;font-size:.92rem}
+.chip.g{background:var(--green-soft);color:var(--green-dark)}
+.chip.b{background:var(--blue-soft);color:var(--blue-dark)}
+.chip.y{background:var(--yellow-soft);color:#9a7b00}
+@media (prefers-color-scheme:dark){.chip.g{color:#9be15d}.chip.b{color:#7dd3fc}.chip.y{color:#ffd94d}}
+.btn{
+  border:0;border-radius:16px;padding:14px 26px;font-weight:900;font-size:1.05rem;
+  letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--green);
+  box-shadow:0 5px 0 var(--green-dark);transition:transform .08s,box-shadow .08s,filter .15s;
+}
+.btn:hover{filter:brightness(1.05)}
+.btn:active{transform:translateY(4px);box-shadow:0 1px 0 var(--green-dark)}
+.btn:disabled{background:#c9d4c2;box-shadow:0 5px 0 #a9b8a0;cursor:not-allowed;color:#fff}
+.btn.blue{background:var(--blue);box-shadow:0 5px 0 var(--blue-dark)}
+.btn.blue:active{box-shadow:0 1px 0 var(--blue-dark)}
+.btn.ghost{background:transparent;color:var(--blue-dark);border:2px solid var(--line);box-shadow:0 4px 0 var(--line)}
+.btn.ghost:active{box-shadow:0 1px 0 var(--line)}
+.btn.wide{width:100%}
+.small-note{color:var(--muted);font-weight:700;font-size:.95rem;margin:14px 0 0}
+
+/* Quiz */
+.quiz-top{display:flex;align-items:center;gap:14px;margin-bottom:8px}
+.progress{flex:1;height:18px;background:var(--line);border-radius:999px;overflow:hidden}
+.progress-fill{height:100%;width:0;background:var(--green);border-radius:999px;transition:width .45s ease;position:relative}
+.progress-fill::after{content:"";position:absolute;left:8px;right:8px;top:4px;height:5px;border-radius:999px;background:rgba(255,255,255,.45)}
+.q-count{font-weight:900;color:var(--muted);white-space:nowrap}
+.score-pill{background:var(--yellow-soft);color:#9a7b00;border-radius:999px;padding:6px 12px;font-weight:900;white-space:nowrap}
+@media (prefers-color-scheme:dark){.score-pill{color:#ffd94d}}
+.q-kind{font-weight:900;text-transform:uppercase;letter-spacing:.08em;font-size:.8rem;color:var(--blue-dark);margin:14px 0 6px}
+@media (prefers-color-scheme:dark){.q-kind{color:#7dd3fc}}
+.q-prompt{font-size:clamp(1.35rem,5vw,1.8rem);font-weight:900;line-height:1.25;margin:0 0 6px}
+.q-sub{color:var(--muted);font-weight:700;margin:0 0 18px;font-size:1.02rem}
+.q-sub .es{color:var(--ink)}
+.blank{display:inline-block;min-width:3.2em;border-bottom:4px solid var(--blue);text-align:center;color:var(--blue-dark)}
+@media (prefers-color-scheme:dark){.blank{color:#7dd3fc}}
+.options{display:grid;grid-template-columns:1fr 1fr;gap:12px}
+@media (max-width:480px){.options{grid-template-columns:1fr}}
+.opt{
+  background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:16px;
+  padding:14px 16px;font-size:1.15rem;font-weight:800;text-align:left;box-shadow:0 4px 0 var(--line);
+  transition:border-color .12s,background .12s,transform .08s;
+}
+.opt:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.opt.selected{border-color:var(--blue);background:var(--blue-soft);color:var(--blue-dark)}
+@media (prefers-color-scheme:dark){.opt.selected{color:#bae6fd}}
+.opt.correct{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+.opt.wrong{border-color:var(--red);background:var(--red-soft);color:#c62828}
+@media (prefers-color-scheme:dark){.opt.correct{color:#9be15d}.opt.wrong{color:#ffb3b3}}
+.opt:disabled{cursor:default;opacity:1}
+
+/* Tiles */
+.answer-zone{
+  min-height:64px;border:2px dashed var(--line);border-radius:16px;padding:10px;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:16px;background:var(--bg);
+}
+.answer-zone:empty::before{content:"Tap the words below to build the sentence";color:var(--muted);font-weight:700;padding:6px}
+.tile-bank{display:flex;flex-wrap:wrap;gap:10px;justify-content:center}
+.tile{
+  background:var(--card);color:var(--ink);border:2px solid var(--line);border-radius:14px;
+  padding:10px 16px;font-size:1.12rem;font-weight:800;box-shadow:0 4px 0 var(--line);
+  transition:transform .08s,opacity .15s,background .12s;
+}
+.tile:active{transform:translateY(3px);box-shadow:0 1px 0 var(--line)}
+.tile.used{opacity:.25;pointer-events:none}
+.tile.placed{background:var(--blue-soft);border-color:var(--blue);color:var(--blue-dark)}
+@media (prefers-color-scheme:dark){.tile.placed{color:#bae6fd}}
+.tile-actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
+.tile-actions .btn{padding:10px 20px;font-size:.95rem}
+
+.feedback{border-radius:16px;padding:16px 18px;margin-top:20px;display:none}
+.feedback.show{display:block}
+.feedback.good{background:var(--green-soft)}
+.feedback.bad{background:var(--red-soft)}
+.feedback h3{margin:0 0 4px;font-size:1.25rem;font-weight:900}
+.feedback.good h3{color:var(--green-dark)}
+.feedback.bad h3{color:#c62828}
+@media (prefers-color-scheme:dark){.feedback.good h3{color:#9be15d}.feedback.bad h3{color:#ffb3b3}}
+.feedback p{margin:0;font-weight:700}
+.feedback .answer-es{font-size:1.1rem}
+.quiz-foot{margin-top:20px;display:flex;gap:12px}
+.quiz-foot .btn{flex:1}
+.hidden{display:none !important}
+
+/* Results */
+.results{text-align:center}
+.trophy{width:110px;height:110px;margin:4px auto 6px;display:block}
+.stars{display:flex;justify-content:center;gap:8px;margin:8px 0 4px}
+.star{width:44px;height:44px}
+.star .fill{fill:var(--line)}
+.star.on .fill{fill:var(--yellow)}
+.results h2{font-size:2rem;font-weight:900;margin:6px 0 4px}
+.results .big-score{font-size:1.2rem;font-weight:800;color:var(--muted);margin:0 0 18px}
+.result-actions{display:grid;gap:12px;max-width:420px;margin:0 auto}
+.review{text-align:left;margin-top:26px}
+.review h3{font-weight:900;margin:0 0 12px}
+.review-item{border-top:2px solid var(--line);padding:12px 2px}
+.review-item:first-of-type{border-top:0}
+.review-item .r-q{font-weight:800;margin:0 0 2px}
+.review-item .r-a{margin:0;color:var(--muted);font-weight:700}
+.review-item .mark{font-weight:900;margin-right:6px}
+.mark.ok{color:var(--green-dark)} .mark.no{color:#c62828}
+@media (prefers-color-scheme:dark){.mark.ok{color:#9be15d}.mark.no{color:#ffb3b3}}
+
+/* Reference */
+section.ref{margin-top:34px}
+section.ref>h2{font-size:1.55rem;font-weight:900;margin:0 0 4px}
+section.ref>.lede{color:var(--muted);font-weight:700;margin:0 0 6px}
+table.endings{width:100%;border-collapse:collapse;font-weight:800}
+table.endings th,table.endings td{padding:10px 8px;text-align:center;border-bottom:2px solid var(--line)}
+table.endings th:first-child,table.endings td:first-child{text-align:left;color:var(--muted)}
+table.endings thead th{font-size:1.05rem}
+table.endings .ar{color:var(--green-dark)} table.endings .er{color:var(--blue-dark)} table.endings .ir{color:#b26a00}
+@media (prefers-color-scheme:dark){table.endings .ar{color:#9be15d}table.endings .er{color:#7dd3fc}table.endings .ir{color:#ffb84d}}
+table.endings tr:last-child td{border-bottom:0}
+.example-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
+.example-row span{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800}
+.join-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
+.join-item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
+.join-item .w{font-size:1.3rem;font-weight:900}
+.join-item .m{color:var(--muted);font-weight:800}
+.join-item .ex{margin-top:6px;font-weight:700;font-size:.95rem}
+.chain-list{display:grid;gap:12px;margin-top:14px}
+.chain{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px 16px;box-shadow:var(--shadow)}
+.chain .pattern{font-size:1.2rem;font-weight:900}
+.chain .pattern .inf{color:var(--blue-dark)}
+@media (prefers-color-scheme:dark){.chain .pattern .inf{color:#7dd3fc}}
+.chain .mean{color:var(--muted);font-weight:800}
+.chain .ex{font-weight:700;margin-top:4px}
+
+/* Verb bank */
+.bank-search{width:100%;padding:14px 16px;border:2px solid var(--line);border-radius:16px;background:var(--card);color:var(--ink);font-weight:700;font-size:1.05rem;min-height:52px}
+.bank-search:focus{outline:3px solid var(--blue-soft);border-color:var(--blue)}
+.verb-detail{background:var(--card);border:2px solid var(--line);border-radius:20px;padding:18px;box-shadow:var(--shadow);margin-top:14px}
+.verb-detail h3{margin:0;font-size:1.6rem;font-weight:900}
+.verb-detail .mean{color:var(--muted);font-weight:800;margin:2px 0 12px}
+.conj-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px 18px;font-weight:800;font-size:1.05rem}
+@media (max-width:420px){.conj-grid{grid-template-columns:1fr}}
+.conj-grid .who{color:var(--muted);display:inline-block;min-width:6.2em}
+.verb-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;max-height:300px;overflow-y:auto;padding:2px}
+.verb-chip{
+  background:var(--card);border:2px solid var(--line);color:var(--ink);border-radius:999px;
+  padding:8px 14px;font-weight:800;min-height:40px;box-shadow:0 3px 0 var(--line);
+}
+.verb-chip.active{border-color:var(--green);background:var(--green-soft);color:var(--green-dark)}
+@media (prefers-color-scheme:dark){.verb-chip.active{color:#9be15d}}
+.bank-count{color:var(--muted);font-weight:800;margin-top:10px}
+footer{text-align:center;color:var(--muted);font-weight:700;margin-top:40px;font-size:.95rem}
+.toast{
+  position:fixed;left:50%;transform:translateX(-50%) translateY(20px);bottom:calc(18px + max(env(safe-area-inset-bottom,0px),var(--bottom-padding,0px)));
+  background:var(--ink);color:var(--bg);font-weight:900;padding:13px 22px;border-radius:999px;
+  opacity:0;pointer-events:none;transition:opacity .25s,transform .25s;z-index:50;max-width:90vw;text-align:center;
+}
+.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+@media (prefers-reduced-motion:reduce){
+  *{transition:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="hero">
+    <div class="flag" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="r"></span></div>
+    <h1>Spanish Daily Challenge</h1>
+    <p>Ten quick questions a day: verb forms, building sentences word by word, and joining words. Same challenge for everyone today — pass it on and compare scores.</p>
+    <p class="date-line" id="dateLine"></p>
+  </header>
+
+  <!-- Home / start -->
+  <div class="card start-card" id="homeCard">
+    <div class="mix" aria-label="What is in today's challenge">
+      <span class="chip g">4 verb forms</span>
+      <span class="chip b">4 build-a-sentence</span>
+      <span class="chip y">2 joining words</span>
+    </div>
+    <button class="btn wide" id="startBtn" type="button">Start today's challenge</button>
+    <p class="small-note">About two minutes. A fresh set of 10 questions every day.</p>
+  </div>
+
+  <!-- Quiz -->
+  <div class="card hidden" id="quizCard" aria-live="polite">
+    <div class="quiz-top">
+      <div class="progress" role="progressbar" aria-label="Challenge progress" aria-valuemin="0" aria-valuemax="10" aria-valuenow="0" id="progressBar">
+        <div class="progress-fill" id="progressFill"></div>
+      </div>
+      <span class="q-count" id="qCount">1 / 10</span>
+      <span class="score-pill" id="scorePill">★ 0</span>
+    </div>
+    <p class="q-kind" id="qKind"></p>
+    <p class="q-prompt" id="qPrompt"></p>
+    <p class="q-sub" id="qSub"></p>
+    <div id="qBody"></div>
+    <div class="feedback" id="feedback" role="status">
+      <h3 id="feedbackTitle"></h3>
+      <p id="feedbackText"></p>
+    </div>
+    <div class="quiz-foot">
+      <button class="btn" id="checkBtn" type="button" disabled>Check</button>
+      <button class="btn blue hidden" id="nextBtn" type="button">Next</button>
+    </div>
+  </div>
+
+  <!-- Results -->
+  <div class="card results hidden" id="resultsCard">
+    <svg class="trophy" viewBox="0 0 120 120" role="img" aria-label="Trophy">
+      <path d="M35 15h50v12c0 20-10 33-25 33S35 47 35 27V15z" fill="#ffc800"/>
+      <path d="M35 22H18c0 16 8 25 20 27M85 22h17c0 16-8 25-20 27" fill="none" stroke="#e0a800" stroke-width="7" stroke-linecap="round"/>
+      <path d="M42 22h36v6c0 15-7 25-18 25S42 43 42 28v-6z" fill="#ffd94d"/>
+      <rect x="54" y="60" width="12" height="18" fill="#e0a800"/>
+      <rect x="38" y="78" width="44" height="10" rx="4" fill="#b97e06"/>
+      <rect x="32" y="88" width="56" height="12" rx="5" fill="#8a5f04"/>
+      <path d="M60 30l3.2 6.5 7.2 1-5.2 5 1.2 7.1L60 46.2l-6.4 3.4 1.2-7.1-5.2-5 7.2-1L60 30z" fill="#fff3c4"/>
+    </svg>
+    <div class="stars" id="stars" aria-hidden="true"></div>
+    <h2 id="resultsTitle">¡Muy bien!</h2>
+    <p class="big-score" id="resultsScore"></p>
+    <div class="result-actions">
+      <button class="btn" id="copyScoreBtn" type="button">Copy my score</button>
+      <button class="btn ghost" id="againBtn" type="button">Play today's again</button>
+      <button class="btn ghost" id="homeBtn" type="button">Back to start</button>
+    </div>
+    <p class="small-note">Copy your score and send it to a friend — then challenge them to beat it on today's set.</p>
+    <div class="review">
+      <h3>Your answers</h3>
+      <div id="reviewList"></div>
+    </div>
+  </div>
+
+  <!-- Reference -->
+  <section class="ref" id="reference">
+    <h2>Present tense key</h2>
+    <p class="lede">Drop the -ar, -er or -ir and add these endings. Most verbs follow this pattern.</p>
+    <div class="card" style="margin-top:14px">
+      <table class="endings">
+        <thead><tr><th></th><th class="ar">-AR</th><th class="er">-ER</th><th class="ir">-IR</th></tr></thead>
+        <tbody>
+          <tr><td>yo (I)</td><td>-o</td><td>-o</td><td>-o</td></tr>
+          <tr><td>tú (you)</td><td>-as</td><td>-es</td><td>-es</td></tr>
+          <tr><td>él / ella (he/she)</td><td>-a</td><td>-e</td><td>-e</td></tr>
+          <tr><td>nosotros (we)</td><td>-amos</td><td>-emos</td><td>-imos</td></tr>
+          <tr><td>vosotros (you all)</td><td>-áis</td><td>-éis</td><td>-ís</td></tr>
+          <tr><td>ellos (they)</td><td>-an</td><td>-en</td><td>-en</td></tr>
+        </tbody>
+      </table>
+      <div class="example-row">
+        <span>hablar → yo hablo</span><span>comer → tú comes</span><span>vivir → ella vive</span><span>nosotros hablamos</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>Joining words</h2>
+    <p class="lede">Small words that join two ideas into one sentence.</p>
+    <div class="join-grid" id="joinGrid"></div>
+  </section>
+
+  <section class="ref">
+    <h2>Verb chains</h2>
+    <p class="lede">The engine of everyday Spanish: one conjugated verb plus an infinitive (the dictionary form).</p>
+    <div class="chain-list" id="chainList"></div>
+  </section>
+
+  <section class="ref">
+    <h2>Verb bank</h2>
+    <p class="lede">The core verbs used in the daily challenge. Tap any verb to see its present-tense forms.</p>
+    <div style="margin-top:14px">
+      <input class="bank-search" id="bankSearch" type="search" placeholder="Search verbs… try “eat” or “comer”" aria-label="Search verbs">
+      <div class="verb-detail" id="verbDetail"></div>
+      <div class="verb-chips" id="verbChips"></div>
+      <p class="bank-count" id="bankCount"></p>
+    </div>
+  </section>
+
+  <footer>¡Buena suerte! A new challenge lands every day.</footer>
+</main>
+<div class="toast" id="toast" role="status"></div>
+
+<script>
+"use strict";
+/* ---------- Verb data ----------
+   Format: infinitive|meaning|stem-change code (optional)
+   Codes: ie, ue, i = boot stem change; ie_i / ue_u = -ir verbs whose
+   nosotros/vosotros stem also changes. Full irregulars live in IRR. */
+var VERB_DATA = [
+"ser|to be (identity)","estar|to be (state/place)","ir|to go","tener|to have",
+"hacer|to do / make","decir|to say / tell","poder|to be able to|ue","querer|to want|ie",
+"saber|to know (facts)","poner|to put","salir|to go out / leave","venir|to come",
+"ver|to see","dar|to give","conocer|to know (people/places)","traer|to bring",
+"oír|to hear","seguir|to follow / continue|i","pedir|to ask for|i","dormir|to sleep|ue_u",
+"pensar|to think|ie","volver|to return|ue","encontrar|to find|ue","empezar|to begin|ie",
+"jugar|to play (a game)|ue","cerrar|to close|ie","entender|to understand|ie","perder|to lose|ie",
+"sentir|to feel|ie_i","preferir|to prefer|ie_i","repetir|to repeat|i","servir|to serve|i",
+"hablar|to speak / talk","trabajar|to work","estudiar|to study","enseñar|to teach",
+"mirar|to look at / watch","escuchar|to listen","llegar|to arrive","llevar|to carry / wear",
+"dejar|to leave / let","tomar|to take / drink","pasar|to pass / spend (time)","comprar|to buy",
+"pagar|to pay","cocinar|to cook","limpiar|to clean","viajar|to travel","visitar|to visit",
+"preparar|to prepare","practicar|to practise","buscar|to look for","esperar|to wait / hope",
+"ayudar|to help","llamar|to call","preguntar|to ask (a question)","contestar|to answer",
+"terminar|to finish","recordar|to remember|ue","mostrar|to show|ue","contar|to tell / count|ue",
+"costar|to cost|ue","volar|to fly|ue","almorzar|to have lunch|ue","desayunar|to have breakfast",
+"cenar|to have dinner","nadar|to swim","bailar|to dance","cantar|to sing","caminar|to walk",
+"descansar|to rest","pescar|to fish","ganar|to win / earn","gastar|to spend (money)",
+"ahorrar|to save (money)","invitar|to invite","necesitar|to need","intentar|to try",
+"olvidar|to forget","regresar|to come back","entrar|to enter","bajar|to go down",
+"cruzar|to cross","comer|to eat","beber|to drink","aprender|to learn",
+"comprender|to understand","vender|to sell","correr|to run","leer|to read",
+"creer|to believe","deber|to must / owe","responder|to reply","romper|to break",
+"parecer|to seem","nacer|to be born","crecer|to grow","ofrecer|to offer",
+"mover|to move (something)|ue","doler|to hurt|ue","caer|to fall","valer|to be worth",
+"recoger|to pick up","vivir|to live","escribir|to write","recibir|to receive",
+"subir|to go up","decidir|to decide","permitir|to allow","compartir|to share",
+"asistir|to attend","describir|to describe","abrir|to open","cubrir|to cover",
+"sufrir|to suffer","cumplir|to fulfil","partir|to depart","elegir|to choose|i",
+"corregir|to correct|i","morir|to die|ue_u","construir|to build","huir|to flee",
+"levantarse|to get up","acostarse|to go to bed|ue","despertarse|to wake up|ie",
+"ducharse|to shower","vestirse|to get dressed|i","sentarse|to sit down|ie",
+"quedarse|to stay","llamarse|to be called","divertirse|to have fun|ie_i",
+"preocuparse|to worry","relajarse|to relax","afeitarse|to shave","peinarse|to comb one's hair",
+"cepillarse|to brush (teeth/hair)"
+];
+var IRR = {
+  "ser":["soy","eres","es","somos","sois","son"],
+  "estar":["estoy","estás","está","estamos","estáis","están"],
+  "ir":["voy","vas","va","vamos","vais","van"],
+  "tener":["tengo","tienes","tiene","tenemos","tenéis","tienen"],
+  "hacer":["hago","haces","hace","hacemos","hacéis","hacen"],
+  "decir":["digo","dices","dice","decimos","decís","dicen"],
+  "saber":["sé","sabes","sabe","sabemos","sabéis","saben"],
+  "poner":["pongo","pones","pone","ponemos","ponéis","ponen"],
+  "salir":["salgo","sales","sale","salimos","salís","salen"],
+  "venir":["vengo","vienes","viene","venimos","venís","vienen"],
+  "ver":["veo","ves","ve","vemos","veis","ven"],
+  "dar":["doy","das","da","damos","dais","dan"],
+  "traer":["traigo","traes","trae","traemos","traéis","traen"],
+  "oír":["oigo","oyes","oye","oímos","oís","oyen"],
+  "construir":["construyo","construyes","construye","construimos","construís","construyen"],
+  "huir":["huyo","huyes","huye","huimos","huís","huyen"]
+};
+var YO_FORM = {
+  "conocer":"conozco","parecer":"parezco","nacer":"nazco","crecer":"crezco",
+  "ofrecer":"ofrezco","caer":"caigo","valer":"valgo","recoger":"recojo",
+  "elegir":"elijo","corregir":"corrijo","seguir":"sigo"
+};
+var PERSONS = ["yo","tú","él / ella","nosotros","vosotros","ellos"];
+var PERSON_EN = ["I","you","he/she","we","you all","they"];
+var REFLEX = ["me","te","se","nos","os","se"];
+var ENDINGS = {
+  "ar":["o","as","a","amos","áis","an"],
+  "er":["o","es","e","emos","éis","en"],
+  "ir":["o","es","e","imos","ís","en"]
+};
+
+function changeStem(stem, code){
+  var boot = code.split("_")[0];
+  if(boot === "ie") return stem.replace(/e([^e]*)$/, "ie$1");
+  if(boot === "ue") return stem.replace(/o([^o]*)$/, "ue$1").replace(/u([^u]*)$/, function(m,p1){ return stem.indexOf("o") === -1 ? "ue"+p1 : m; });
+  if(boot === "i")  return stem.replace(/e([^e]*)$/, "i$1");
+  return stem;
+}
+function conjugate(verb){
+  var inf = verb.inf, reflexive = /se$/.test(inf) && inf.length > 4;
+  var base = reflexive ? inf.slice(0,-2) : inf;
+  var forms;
+  if(IRR[base]){ forms = IRR[base].slice(); }
+  else{
+    var type = base.slice(-2), stem = base.slice(0,-2), ends = ENDINGS[type];
+    forms = ends.map(function(end, i){
+      var s = stem;
+      if(verb.stem){
+        if(i === 0 || i === 1 || i === 2 || i === 5) s = changeStem(stem, verb.stem);
+        else if(verb.stem === "ie_i") s = stem.replace(/e([^e]*)$/, "i$1");
+        else if(verb.stem === "ue_u") s = stem.replace(/o([^o]*)$/, "u$1");
+      }
+      return s + end;
+    });
+    if(YO_FORM[base]) forms[0] = YO_FORM[base];
+  }
+  if(reflexive) forms = forms.map(function(f,i){ return REFLEX[i] + " " + f; });
+  return forms;
+}
+var VERBS = VERB_DATA.map(function(line){
+  var p = line.split("|");
+  var v = {inf:p[0], meaning:p[1], stem:p[2] || null};
+  v.forms = conjugate(v);
+  return v;
+});
+
+/* ---------- Sentence pool (build-a-sentence) ---------- */
+var SENTENCES = [
+["Quiero aprender español pero tengo que trabajar hoy","I want to learn Spanish but I have to work today"],
+["Cuando tengo tiempo voy a pescar con mis amigos","When I have time I am going to fish with my friends"],
+["Primero tengo que trabajar y después puedo descansar","First I have to work and afterwards I can rest"],
+["Me gusta nadar cuando el mar está tranquilo","I like swimming when the sea is calm"],
+["Puedo ayudarte mañana porque hoy estoy ocupado","I can help you tomorrow because today I am busy"],
+["Quiero comer ahora porque tengo hambre","I want to eat now because I am hungry"],
+["Después de trabajar voy a cocinar en casa","After working I am going to cook at home"],
+["Necesito dormir porque estoy muy cansado","I need to sleep because I am very tired"],
+["Quiero salir pero está lloviendo mucho","I want to go out but it is raining a lot"],
+["Cuando llego a casa me gusta descansar","When I get home I like to rest"],
+["Primero estudio y después veo una película","First I study and afterwards I watch a film"],
+["Tengo que comprar comida porque no hay nada en casa","I have to buy food because there is nothing at home"],
+["Puedo hablar español pero necesito practicar más","I can speak Spanish but I need to practise more"],
+["Me gusta leer cuando estoy en casa","I like reading when I am at home"],
+["Voy a llamar a mi amigo después de comer","I am going to call my friend after eating"],
+["Quiero ir a la playa porque hace sol","I want to go to the beach because it is sunny"],
+["Cuando trabajo mucho necesito descansar bien","When I work a lot I need to rest well"],
+["No puedo salir hoy porque tengo que estudiar","I cannot go out today because I have to study"],
+["Después de cenar vamos a ver una película","After dinner we are going to watch a film"],
+["Quiero aprender a cocinar porque me gusta comer bien","I want to learn to cook because I like eating well"],
+["Si tengo dinero voy a viajar a España","If I have money I am going to travel to Spain"],
+["Primero desayuno y después voy al trabajo","First I have breakfast and afterwards I go to work"],
+["Me levanto temprano cuando tengo que trabajar","I get up early when I have to work"],
+["Quiero descansar pero también quiero salir con amigos","I want to rest but I also want to go out with friends"],
+["Puedo ayudarte hoy y también mañana","I can help you today and tomorrow too"],
+["Cuando estoy cansado duermo mucho","When I am tired I sleep a lot"],
+["Tengo que salir ahora porque es tarde","I have to leave now because it is late"],
+["Voy a estudiar español todos los días","I am going to study Spanish every day"],
+["Me gusta viajar porque quiero conocer lugares nuevos","I like travelling because I want to discover new places"],
+["Quiero comprar un coche pero es muy caro","I want to buy a car but it is very expensive"],
+["Después de la clase voy a practicar con un amigo","After the class I am going to practise with a friend"],
+["Cuando hace frío me quedo en casa","When it is cold I stay at home"],
+["No quiero trabajar hoy porque estoy enfermo","I do not want to work today because I am ill"],
+["Puedo cocinar pero no me gusta limpiar","I can cook but I do not like cleaning"],
+["Primero pago y después salimos juntos","First I pay and afterwards we leave together"],
+["Quiero ver el mar cuando me levanto","I want to see the sea when I get up"],
+["También quiero aprender a bailar bien","I also want to learn to dance well"],
+["Estudio español porque quiero hablar con mi familia","I study Spanish because I want to talk with my family"]
+];
+var DISTRACTORS = ["pero","porque","cuando","también","siempre","nunca","mañana","hoy","quiero","puedo","tengo","casa","trabajo","mucho","bien","después"];
+
+/* ---------- Joining-word pool ---------- */
+var JOIN_QS = [
+["No puedo salir ___ tengo que estudiar","porque","I can't go out because I have to study"],
+["Quiero aprender español ___ no tengo mucho tiempo","pero","I want to learn Spanish but I don't have much time"],
+["Voy a pescar ___ tengo tiempo libre","cuando","I go fishing when I have free time"],
+["Primero trabajo y ___ descanso en casa","después","First I work and afterwards I rest at home"],
+["Me gusta nadar y ___ me gusta pescar","también","I like swimming and I also like fishing"],
+["Estudio español ___ quiero viajar a España","porque","I study Spanish because I want to travel to Spain"],
+["Puedo ayudarte hoy ___ también mañana","y","I can help you today and tomorrow too"],
+["Descanso en casa ___ llego del trabajo","cuando","I rest at home when I get back from work"],
+["Quiero salir ___ está lloviendo","pero","I want to go out but it is raining"],
+["Primero desayuno y ___ voy al trabajo","después","First I have breakfast and afterwards I go to work"],
+["Tengo hambre ___ quiero comer ahora","y","I am hungry and I want to eat now"],
+["Me quedo en casa ___ hace mucho frío","porque","I stay at home because it is very cold"],
+["Quiero viajar ___ también quiero ahorrar dinero","pero","I want to travel but I also want to save money"],
+["Duermo mucho ___ estoy cansado","cuando","I sleep a lot when I am tired"],
+["Hablo español ___ un poco de francés también","y","I speak Spanish and a bit of French too"],
+["Estudio ___ practico con amigos cada semana","y","I study and I practise with friends every week"]
+];
+var JOIN_WORDS = ["y","pero","porque","cuando","también","después","primero"];
+
+/* ---------- Reference content ---------- */
+var JOIN_REF = [
+["y","and","Trabajo y estudio.","I work and study."],
+["pero","but","Quiero salir, pero llueve.","I want to go out, but it's raining."],
+["porque","because","Estudio porque quiero viajar.","I study because I want to travel."],
+["cuando","when","Descanso cuando llego a casa.","I rest when I get home."],
+["también","also / too","Yo también quiero ir.","I want to go too."],
+["primero","first","Primero desayuno.","First I have breakfast."],
+["después","afterwards","Después voy al trabajo.","Afterwards I go to work."]
+];
+var CHAINS = [
+["quiero","I want to","Quiero aprender español.","I want to learn Spanish."],
+["puedo","I can","Puedo ayudarte mañana.","I can help you tomorrow."],
+["tengo que","I have to","Tengo que trabajar hoy.","I have to work today."],
+["voy a","I am going to","Voy a pescar el sábado.","I am going to fish on Saturday."],
+["me gusta","I like to","Me gusta nadar en el mar.","I like swimming in the sea."],
+["necesito","I need to","Necesito dormir más.","I need to sleep more."]
+];
+
+/* ---------- Daily seed ---------- */
+function todayKey(){
+  var d = new Date();
+  return d.getFullYear() + "-" + String(d.getMonth()+1).padStart(2,"0") + "-" + String(d.getDate()).padStart(2,"0");
+}
+function hashSeed(str){
+  var h = 2166136261;
+  for(var i=0;i<str.length;i++){ h ^= str.charCodeAt(i); h = Math.imul(h, 16777619); }
+  return h >>> 0;
+}
+function mulberry32(seed){
+  var a = seed;
+  return function(){
+    a |= 0; a = a + 0x6D2B79F5 | 0;
+    var t = Math.imul(a ^ a >>> 15, 1 | a);
+    t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t;
+    return ((t ^ t >>> 14) >>> 0) / 4294967296;
+  };
+}
+function shuffled(arr, rng){
+  var a = arr.slice();
+  for(var i=a.length-1;i>0;i--){ var j = Math.floor(rng()*(i+1)); var t=a[i]; a[i]=a[j]; a[j]=t; }
+  return a;
+}
+
+function buildQuestions(){
+  var rng = mulberry32(hashSeed("spanish-daily-" + todayKey()));
+  var qs = [];
+
+  /* 4 conjugation questions */
+  var verbPick = shuffled(VERBS, rng).slice(0,4);
+  verbPick.forEach(function(v){
+    var person = Math.floor(rng()*6);
+    var correct = v.forms[person];
+    var others = shuffled(v.forms.filter(function(f){ return f !== correct; }), rng).slice(0,3);
+    qs.push({
+      type:"conj",
+      kind:"Verb forms",
+      prompt:"Choose the correct form",
+      subHTML:"<span class='es'>" + PERSONS[person] + " <span class='blank'>&nbsp;</span></span> &nbsp;·&nbsp; " + v.inf + " (" + v.meaning + ")",
+      options: shuffled([correct].concat(others), rng),
+      answer: correct,
+      explain: v.inf + " → " + PERSONS[person] + " " + correct + " (" + PERSON_EN[person] + " — " + v.meaning.replace(/^to /,"") + ").",
+      reviewQ: PERSONS[person] + " ___ (" + v.inf + ")"
+    });
+  });
+
+  /* 4 build-a-sentence (word tiles) */
+  var sentPick = shuffled(SENTENCES, rng).slice(0,4);
+  sentPick.forEach(function(s){
+    var tokens = s[0].split(" ");
+    var lower = tokens.map(function(t){ return t.toLowerCase(); });
+    var extras = shuffled(DISTRACTORS.filter(function(w){ return lower.indexOf(w) === -1; }), rng).slice(0,2);
+    var tiles = tokens.concat(extras);
+    var order, guard = 0;
+    do { order = shuffled(tiles, rng); guard++; }
+    while(guard < 20 && order.join(" ") === tiles.join(" "));
+    qs.push({
+      type:"tiles",
+      kind:"Build the sentence",
+      prompt:"Tap the words in order",
+      subHTML:"“" + s[1] + "”",
+      tokens: tokens,
+      tiles: order,
+      answer: s[0],
+      explain: "“" + s[0] + ".” — " + s[1] + ".",
+      reviewQ: "Build: “" + s[1] + "”"
+    });
+  });
+
+  /* 2 joining-word questions */
+  var joinPick = shuffled(JOIN_QS, rng).slice(0,2);
+  joinPick.forEach(function(j){
+    var others = shuffled(JOIN_WORDS.filter(function(w){ return w !== j[1]; }), rng).slice(0,3);
+    qs.push({
+      type:"join",
+      kind:"Joining words",
+      prompt:"Which word joins the sentence?",
+      subHTML:"<span class='es'>" + j[0].replace("___","<span class='blank'>&nbsp;</span>") + "</span><br>“" + j[2] + "”",
+      options: shuffled([j[1]].concat(others), rng),
+      answer: j[1],
+      explain: "“" + j[0].replace("___", j[1]) + ".” — " + j[2] + ".",
+      reviewQ: j[0]
+    });
+  });
+
+  return shuffled(qs, rng);
+}
+
+/* ---------- Quiz state & UI ---------- */
+var questions = buildQuestions();
+var idx = 0, score = 0, selected = null, placed = [], checked = false, results = [];
+
+var $ = function(id){ return document.getElementById(id); };
+var homeCard=$("homeCard"), quizCard=$("quizCard"), resultsCard=$("resultsCard");
+
+$("dateLine").textContent = new Date().toLocaleDateString("en-GB",
+  {weekday:"long", day:"numeric", month:"long", year:"numeric"}) + " · today's 10";
+
+function show(card){
+  [homeCard, quizCard, resultsCard].forEach(function(c){ c.classList.toggle("hidden", c !== card); });
+  window.scrollTo({top:0, behavior:"smooth"});
+}
+
+function startQuiz(){
+  questions = buildQuestions();
+  idx = 0; score = 0; results = [];
+  show(quizCard);
+  renderQuestion();
+}
+
+function renderQuestion(){
+  var q = questions[idx];
+  selected = null; placed = []; checked = false;
+  $("progressFill").style.width = (idx / questions.length * 100) + "%";
+  $("progressBar").setAttribute("aria-valuenow", idx);
+  $("qCount").textContent = (idx+1) + " / " + questions.length;
+  $("scorePill").textContent = "★ " + score;
+  $("qKind").textContent = q.kind;
+  $("qPrompt").textContent = q.prompt;
+  $("qSub").innerHTML = q.subHTML;
+  var fb = $("feedback"); fb.className = "feedback";
+  $("checkBtn").classList.remove("hidden");
+  $("checkBtn").disabled = true;
+  $("nextBtn").classList.add("hidden");
+  $("nextBtn").textContent = idx === questions.length - 1 ? "See results" : "Next";
+
+  var body = $("qBody");
+  body.innerHTML = "";
+
+  if(q.type === "tiles"){
+    var zone = document.createElement("div");
+    zone.className = "answer-zone"; zone.id = "answerZone";
+    zone.setAttribute("aria-label","Your sentence so far");
+    body.appendChild(zone);
+    var bank = document.createElement("div");
+    bank.className = "tile-bank"; bank.id = "tileBank";
+    q.tiles.forEach(function(word, ti){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "tile"; b.textContent = word;
+      b.dataset.tile = ti;
+      b.addEventListener("click", function(){ placeTile(ti, word, b); });
+      bank.appendChild(b);
+    });
+    body.appendChild(bank);
+    var actions = document.createElement("div");
+    actions.className = "tile-actions";
+    var clear = document.createElement("button");
+    clear.type = "button"; clear.className = "btn ghost"; clear.textContent = "Clear";
+    clear.addEventListener("click", clearTiles);
+    actions.appendChild(clear);
+    body.appendChild(actions);
+  } else {
+    var opts = document.createElement("div");
+    opts.className = "options";
+    q.options.forEach(function(opt){
+      var b = document.createElement("button");
+      b.type = "button"; b.className = "opt"; b.textContent = opt;
+      b.addEventListener("click", function(){
+        if(checked) return;
+        selected = opt;
+        opts.querySelectorAll(".opt").forEach(function(o){ o.classList.toggle("selected", o === b); });
+        $("checkBtn").disabled = false;
+      });
+      opts.appendChild(b);
+    });
+    body.appendChild(opts);
+  }
+}
+
+function placeTile(ti, word, btn){
+  if(checked) return;
+  placed.push({ti:ti, word:word});
+  btn.classList.add("used");
+  renderPlaced();
+}
+function renderPlaced(){
+  var zone = $("answerZone");
+  zone.innerHTML = "";
+  placed.forEach(function(p, pos){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "tile placed"; b.textContent = p.word;
+    b.setAttribute("aria-label", "Remove " + p.word);
+    b.addEventListener("click", function(){
+      if(checked) return;
+      placed.splice(pos,1);
+      var bankBtn = document.querySelector('#tileBank .tile[data-tile="' + p.ti + '"]');
+      if(bankBtn) bankBtn.classList.remove("used");
+      renderPlaced();
+    });
+    zone.appendChild(b);
+  });
+  $("checkBtn").disabled = placed.length === 0;
+}
+function clearTiles(){
+  if(checked) return;
+  placed = [];
+  document.querySelectorAll("#tileBank .tile").forEach(function(t){ t.classList.remove("used"); });
+  renderPlaced();
+}
+
+function checkAnswer(){
+  if(checked) return;
+  var q = questions[idx], given, correct;
+  if(q.type === "tiles"){
+    given = placed.map(function(p){ return p.word; }).join(" ");
+    correct = given === q.answer;
+  } else {
+    given = selected;
+    correct = given === q.answer;
+    document.querySelectorAll(".opt").forEach(function(o){
+      o.disabled = true;
+      if(o.textContent === q.answer) o.classList.add("correct");
+      else if(o.textContent === given) o.classList.add("wrong");
+    });
+  }
+  checked = true;
+  if(correct) score++;
+  results.push({q:q, given:given, correct:correct});
+  $("scorePill").textContent = "★ " + score;
+  $("progressFill").style.width = ((idx+1) / questions.length * 100) + "%";
+  $("progressBar").setAttribute("aria-valuenow", idx+1);
+
+  var fb = $("feedback");
+  fb.className = "feedback show " + (correct ? "good" : "bad");
+  var praise = ["¡Correcto!","¡Muy bien!","¡Perfecto!","¡Eso es!"];
+  $("feedbackTitle").textContent = correct
+    ? praise[idx % praise.length]
+    : "Not quite — the answer is:";
+  $("feedbackText").innerHTML = "<span class='answer-es'>" + q.explain + "</span>";
+  $("checkBtn").classList.add("hidden");
+  $("nextBtn").classList.remove("hidden");
+  $("nextBtn").focus();
+}
+
+function nextQuestion(){
+  idx++;
+  if(idx >= questions.length) showResults();
+  else renderQuestion();
+}
+
+function starSVG(on){
+  return '<svg class="star' + (on ? " on" : "") + '" viewBox="0 0 24 24" aria-hidden="true">' +
+    '<path class="fill" d="M12 2l2.9 6.3 6.9.8-5.1 4.7 1.4 6.8L12 17.3 5.9 20.6l1.4-6.8L2.2 9.1l6.9-.8L12 2z"/></svg>';
+}
+function showResults(){
+  show(resultsCard);
+  var total = questions.length;
+  var stars = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+  $("stars").innerHTML = starSVG(stars>=1) + starSVG(stars>=2) + starSVG(stars>=3);
+  $("resultsTitle").textContent =
+    score === 10 ? "¡Perfecto! Full marks" :
+    score >= 8 ? "¡Muy bien!" :
+    score >= 6 ? "¡Bien hecho!" :
+    score >= 4 ? "¡Buen intento!" : "¡A practicar!";
+  $("resultsScore").textContent = "You scored " + score + " out of " + total + " on today's challenge.";
+  var list = $("reviewList");
+  list.innerHTML = "";
+  results.forEach(function(r){
+    var div = document.createElement("div");
+    div.className = "review-item";
+    div.innerHTML =
+      "<p class='r-q'><span class='mark " + (r.correct ? "ok" : "no") + "'>" + (r.correct ? "✓" : "✗") + "</span>" + r.q.reviewQ + "</p>" +
+      "<p class='r-a'>" + (r.correct
+        ? r.q.answer
+        : "You said: " + (r.given || "—") + " · Answer: " + r.q.answer) + "</p>";
+    list.appendChild(div);
+  });
+}
+
+function toast(msg){
+  var t = $("toast");
+  t.textContent = msg;
+  t.classList.add("show");
+  setTimeout(function(){ t.classList.remove("show"); }, 2600);
+}
+function copyScore(){
+  var stars = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
+  var starStr = "★★★".slice(0,stars) + "☆☆☆".slice(0,3-stars);
+  var dateStr = new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});
+  var text = "Spanish Daily Challenge — " + dateStr + "\nI scored " + score + "/10 " + starStr +
+    "\nCan you beat me on today's 10 questions?";
+  function done(){ toast("Score copied — send it to a friend!"); }
+  function fallback(){
+    var ta = document.createElement("textarea");
+    ta.value = text; ta.style.position = "fixed"; ta.style.opacity = "0";
+    document.body.appendChild(ta); ta.select();
+    try { document.execCommand("copy"); done(); }
+    catch(e){ toast(text); }
+    document.body.removeChild(ta);
+  }
+  if(navigator.clipboard && navigator.clipboard.writeText){
+    navigator.clipboard.writeText(text).then(done, fallback);
+  } else fallback();
+}
+
+$("startBtn").addEventListener("click", startQuiz);
+$("checkBtn").addEventListener("click", checkAnswer);
+$("nextBtn").addEventListener("click", nextQuestion);
+$("againBtn").addEventListener("click", startQuiz);
+$("homeBtn").addEventListener("click", function(){ show(homeCard); });
+$("copyScoreBtn").addEventListener("click", copyScore);
+
+/* ---------- Reference rendering ---------- */
+$("joinGrid").innerHTML = JOIN_REF.map(function(j){
+  return "<div class='join-item'><div class='w'>" + j[0] + "</div><div class='m'>" + j[1] +
+    "</div><div class='ex'>" + j[2] + "<br><span style='color:var(--muted)'>" + j[3] + "</span></div></div>";
+}).join("");
+$("chainList").innerHTML = CHAINS.map(function(c){
+  return "<div class='chain'><span class='pattern'>" + c[0] + " + <span class='inf'>infinitive</span></span> " +
+    "<span class='mean'>— " + c[1] + "…</span><div class='ex'>" + c[2] +
+    " <span style='color:var(--muted)'>(" + c[3] + ")</span></div></div>";
+}).join("");
+
+/* ---------- Verb bank ---------- */
+function normalise(s){
+  return s.toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g,"");
+}
+var activeVerb = VERBS.filter(function(v){ return v.inf === "hablar"; })[0] || VERBS[0];
+function renderVerbDetail(v){
+  activeVerb = v;
+  var rows = v.forms.map(function(f,i){
+    return "<div><span class='who'>" + PERSONS[i] + "</span>" + f + "</div>";
+  }).join("");
+  $("verbDetail").innerHTML =
+    "<h3>" + v.inf + "</h3><p class='mean'>" + v.meaning + "</p>" +
+    "<div class='conj-grid'>" + rows + "</div>";
+  document.querySelectorAll(".verb-chip").forEach(function(ch){
+    ch.classList.toggle("active", ch.dataset.inf === v.inf);
+  });
+}
+function renderBank(filter){
+  var q = normalise(filter || "");
+  var matches = VERBS.filter(function(v){
+    return !q || normalise(v.inf).indexOf(q) !== -1 || normalise(v.meaning).indexOf(q) !== -1;
+  });
+  var box = $("verbChips");
+  box.innerHTML = "";
+  matches.forEach(function(v){
+    var b = document.createElement("button");
+    b.type = "button"; b.className = "verb-chip" + (v === activeVerb ? " active" : "");
+    b.textContent = v.inf; b.dataset.inf = v.inf;
+    b.addEventListener("click", function(){ renderVerbDetail(v); });
+    box.appendChild(b);
+  });
+  $("bankCount").textContent = matches.length + " of " + VERBS.length + " core verbs" +
+    (q ? " match “" + filter + "”" : " in the bank");
+}
+$("bankSearch").addEventListener("input", function(e){ renderBank(e.target.value.trim()); });
+renderBank("");
+renderVerbDetail(activeVerb);
+</script>
+</body>
+</html>
