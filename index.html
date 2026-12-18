@@ -163,6 +163,13 @@ table.endings .ar{color:var(--green-dark)} table.endings .er{color:var(--blue-da
 table.endings tr:last-child td{border-bottom:0}
 .example-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px}
 .example-row span{background:var(--bg);border:2px solid var(--line);border-radius:999px;padding:7px 13px;font-weight:800}
+.ref .note{font-weight:700;margin:12px 0 0}
+.ref .note:first-child{margin-top:0}
+.ref ul.tight{margin:8px 0 0;padding-left:22px;font-weight:700}
+.ref ul.tight li{margin:4px 0}
+table.endings td.left{text-align:left;color:var(--ink)}
+.chip.p{background:#f3e8ff;color:#7e22ce}
+@media (prefers-color-scheme:dark){.chip.p{background:#3b2456;color:#d8b4fe}}
 .join-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:12px;margin-top:14px}
 .join-item{background:var(--card);border:2px solid var(--line);border-radius:18px;padding:14px;box-shadow:var(--shadow)}
 .join-item .w{font-size:1.3rem;font-weight:900}
@@ -210,15 +217,16 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:40px;font
   <header class="hero">
     <div class="flag" aria-hidden="true"><span class="r"></span><span class="y"></span><span class="r"></span></div>
     <h1>Spanish Daily Challenge</h1>
-    <p>Ten quick questions a day: verb forms, building sentences word by word, and joining words. Same challenge for everyone today — pass it on and compare scores.</p>
+    <p>Ten quick questions a day: verb forms, the new past tenses, building sentences word by word, and joining words. Same challenge for everyone today — pass it on and compare scores.</p>
     <p class="date-line" id="dateLine"></p>
   </header>
 
   <!-- Home / start -->
   <div class="card start-card" id="homeCard">
     <div class="mix" aria-label="What is in today's challenge">
-      <span class="chip g">4 verb forms</span>
-      <span class="chip b">4 build-a-sentence</span>
+      <span class="chip g">3 verb forms</span>
+      <span class="chip p">2 which past?</span>
+      <span class="chip b">3 build-a-sentence</span>
       <span class="chip y">2 joining words</span>
     </div>
     <button class="btn wide" id="startBtn" type="button">Start today's challenge</button>
@@ -293,6 +301,99 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:40px;font
       <div class="example-row">
         <span>hablar → yo hablo</span><span>comer → tú comes</span><span>vivir → ella vive</span><span>nosotros hablamos</span>
       </div>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>The two past tenses</h2>
+    <p class="lede">Spanish splits the past in two. Pick by the time word.</p>
+    <div class="card" style="margin-top:14px">
+      <p class="note"><strong>Pretérito indefinido</strong> (past simple) — it happened at a finished moment. The <em>when</em> matters.</p>
+      <div class="example-row"><span>Ayer pesqué un pez. (Yesterday I caught a fish.)</span></div>
+      <p class="note">Time words: <strong>ayer</strong> (yesterday), <strong>la semana pasada</strong> (last week), <strong>el mes pasado</strong> (last month), <strong>en 1991</strong>.</p>
+      <p class="note"><strong>Pretérito perfecto compuesto</strong> (have done) — the <em>action</em> matters, not exactly when. Often still connected to now.</p>
+      <div class="example-row"><span>Hoy he pescado un pez. (Today I have caught a fish.)</span></div>
+      <p class="note">Time words: <strong>hoy</strong> (today), <strong>ya</strong> (already), <strong>todavía no</strong> (not yet), <strong>nunca</strong> (never), <strong>alguna vez</strong> (ever).</p>
+      <p class="note">Quick test: finished moment (ayer, la semana pasada) → indefinido. Result or experience (ya, nunca, hoy) → perfecto.</p>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>Pretérito indefinido key</h2>
+    <p class="lede">Past simple. Drop the -ar, -er or -ir and add these endings. -ER and -IR share endings — only -AR is different.</p>
+    <div class="card" style="margin-top:14px">
+      <table class="endings">
+        <thead><tr><th></th><th class="ar">-AR (cantar)</th><th class="er">-ER (beber)</th><th class="ir">-IR (sufrir)</th></tr></thead>
+        <tbody>
+          <tr><td>yo (I)</td><td>canté</td><td>bebí</td><td>sufrí</td></tr>
+          <tr><td>tú (you)</td><td>cantaste</td><td>bebiste</td><td>sufriste</td></tr>
+          <tr><td>él / ella (he/she)</td><td>cantó</td><td>bebió</td><td>sufrió</td></tr>
+          <tr><td>nosotros (we)</td><td>cantamos</td><td>bebimos</td><td>sufrimos</td></tr>
+          <tr><td>vosotros (you all)</td><td>cantasteis</td><td>bebisteis</td><td>sufristeis</td></tr>
+          <tr><td>ellos (they)</td><td>cantaron</td><td>bebieron</td><td>sufrieron</td></tr>
+        </tbody>
+      </table>
+      <p class="note">Watch out: <strong>nosotros cantamos</strong> is the same in present and past — the time word tells you which (<em>hoy cantamos</em> vs <em>ayer cantamos</em>).</p>
+      <p class="note"><strong>Irregulars from your lesson — learn these whole:</strong></p>
+      <ul class="tight">
+        <li><strong>ser / ir</strong> (same forms!): fui, fuiste, fue, fuimos, fuisteis, fueron — <em>Fui médico</em> (I was a doctor), <em>Fui a México</em> (I went to Mexico).</li>
+        <li><strong>hacer</strong>: hice, hiciste, hizo, hicimos, hicisteis, hicieron</li>
+        <li><strong>decir</strong>: dije, dijiste, dijo, dijimos, dijisteis, dijeron</li>
+        <li><strong>poner</strong>: puse, pusiste, puso, pusimos, pusisteis, pusieron</li>
+        <li><strong>tener</strong>: tuve, tuviste, tuvo, tuvimos, tuvisteis, tuvieron</li>
+      </ul>
+      <p class="note">Pattern: the yo form ends in <strong>-e</strong> (hice, dije, puse, tuve) and there's no accent on the él/ella form (hizo, dijo, puso, tuvo).</p>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>Pretérito perfecto compuesto key</h2>
+    <p class="lede">Have done. Two parts: <strong>haber</strong> + participle. -AR → <strong>-ado</strong> (cantado), -ER / -IR → <strong>-ido</strong> (bebido, vivido).</p>
+    <div class="card" style="margin-top:14px">
+      <table class="endings">
+        <thead><tr><th>haber</th><th class="ar">cantar</th><th class="er">beber</th><th class="ir">vivir</th></tr></thead>
+        <tbody>
+          <tr><td>yo</td><td>he cantado</td><td>he bebido</td><td>he vivido</td></tr>
+          <tr><td>tú</td><td>has cantado</td><td>has bebido</td><td>has vivido</td></tr>
+          <tr><td>él / ella</td><td>ha cantado</td><td>ha bebido</td><td>ha vivido</td></tr>
+          <tr><td>nosotros</td><td>hemos cantado</td><td>hemos bebido</td><td>hemos vivido</td></tr>
+          <tr><td>vosotros</td><td>habéis cantado</td><td>habéis bebido</td><td>habéis vivido</td></tr>
+          <tr><td>ellos</td><td>han cantado</td><td>han bebido</td><td>han vivido</td></tr>
+        </tbody>
+      </table>
+      <p class="note"><strong>Irregular participles from your lesson:</strong></p>
+      <div class="example-row">
+        <span>hacer → hecho</span><span>decir → dicho</span><span>ver → visto</span><span>abrir → abierto</span>
+        <span>poner → puesto</span><span>romper → roto</span><span>volver → vuelto</span><span>escribir → escrito</span>
+      </div>
+      <div class="example-row">
+        <span>Ya he cantado en el teatro. (I have already sung in the theatre.)</span>
+        <span>Todavía no he cantado. (I haven't sung yet.)</span>
+        <span>Hoy he comido mucho. (Today I have eaten a lot.)</span>
+        <span>No he hecho mucho. (I haven't done much.)</span>
+        <span>He visto el mar hoy. (I have seen the sea today.)</span>
+      </div>
+    </div>
+  </section>
+
+  <section class="ref">
+    <h2>Llevar + gerundio</h2>
+    <p class="lede">Have been doing: <strong>llevar</strong> + -ando / -iendo says how long you've been doing something.</p>
+    <div class="card" style="margin-top:14px">
+      <div class="example-row">
+        <span>Llevo viviendo en Tenerife seis años. (I have been living in Tenerife for six years.)</span>
+        <span>Llevo trabajando todo el día. (I have been working all day.)</span>
+        <span>Llevan bailando toda la noche. (They have been dancing all night.)</span>
+        <span>Llevo aprendiendo español unos meses. (I have been learning Spanish for a few months.)</span>
+      </div>
+      <p class="note">Gerund endings: -AR → <strong>-ando</strong> (cantando), -ER / -IR → <strong>-iendo</strong> (bebiendo, viviendo). Llevar itself: llevo, llevas, lleva, llevamos, lleváis, llevan.</p>
+      <p class="note">No gerund needed for time together: <em>Ari y yo llevamos 14 años juntos</em> (Ari and I have been together 14 years).</p>
+      <p class="note">Reflexives stick on the end of the gerund, with an accent to keep the stress in the same place:</p>
+      <div class="example-row">
+        <span>Estoy duchándome</span><span>estás duchándote</span><span>está duchándose</span>
+        <span>estamos duchándonos</span><span>estáis duchándoos</span><span>están duchándose</span>
+      </div>
+      <p class="note">Sentences to steal: <em>Ayer fui a pescar, pero no pesqué nada.</em> · <em>Hoy he pescado dos peces.</em> · <em>La semana pasada tuve una clase con Ima.</em> · <em>¿Alguna vez has pescado una barracuda?</em></p>
     </div>
   </section>
 
@@ -516,6 +617,87 @@ var CHAINS = [
 ["necesito","I need to","Necesito dormir más.","I need to sleep more."]
 ];
 
+
+/* ---------- Past tenses (Ima's lessons) ---------- */
+var INDEF_ENDINGS = {
+  "ar":["é","aste","ó","amos","asteis","aron"],
+  "er":["í","iste","ió","imos","isteis","ieron"],
+  "ir":["í","iste","ió","imos","isteis","ieron"]
+};
+var INDEF_IRR = {
+  "ser":["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+  "ir":["fui","fuiste","fue","fuimos","fuisteis","fueron"],
+  "hacer":["hice","hiciste","hizo","hicimos","hicisteis","hicieron"],
+  "decir":["dije","dijiste","dijo","dijimos","dijisteis","dijeron"],
+  "poner":["puse","pusiste","puso","pusimos","pusisteis","pusieron"],
+  "tener":["tuve","tuviste","tuvo","tuvimos","tuvisteis","tuvieron"]
+};
+/* Regular verbs safe for generated indefinido questions (no stem/spelling changes) */
+var INDEF_REGULAR = ["cantar","hablar","trabajar","estudiar","cocinar","viajar","visitar","comprar",
+"preparar","ayudar","llamar","terminar","desayunar","cenar","nadar","bailar","caminar","descansar",
+"ganar","invitar","regresar","entrar","bajar","comer","beber","aprender","comprender","vender",
+"correr","responder","vivir","escribir","recibir","subir","decidir","permitir","compartir",
+"asistir","describir","abrir","cubrir","sufrir","cumplir","partir"];
+function indefinidoForms(inf){
+  if(INDEF_IRR[inf]) return INDEF_IRR[inf].slice();
+  var type = inf.slice(-2), stem = inf.slice(0,-2);
+  return INDEF_ENDINGS[type].map(function(end){ return stem + end; });
+}
+var HABER = ["he","has","ha","hemos","habéis","han"];
+var PARTICIPLE_IRR = {"hacer":"hecho","decir":"dicho","ver":"visto","abrir":"abierto",
+"poner":"puesto","romper":"roto","volver":"vuelto","escribir":"escrito"};
+function participle(inf){
+  if(PARTICIPLE_IRR[inf]) return PARTICIPLE_IRR[inf];
+  var type = inf.slice(-2), stem = inf.slice(0,-2);
+  return stem + (type === "ar" ? "ado" : "ido");
+}
+var PERFECTO_VERBS = ["cantar","hablar","trabajar","estudiar","cocinar","viajar","pescar","comprar",
+"comer","beber","aprender","vivir","hacer","decir","ver","abrir","poner","romper","volver","escribir"];
+var LLEVAR = ["llevo","llevas","lleva","llevamos","lleváis","llevan"];
+var GERUNDS = [["vivir","viviendo"],["trabajar","trabajando"],["estudiar","estudiando"],
+["aprender","aprendiendo"],["pescar","pescando"],["cocinar","cocinando"],["viajar","viajando"],
+["bailar","bailando"],["nadar","nadando"],["esperar","esperando"],["hablar","hablando"],
+["cantar","cantando"],["comer","comiendo"],["beber","bebiendo"],["escribir","escribiendo"]];
+var VERB_BY_INF = {};
+VERBS.forEach(function(v){ VERB_BY_INF[v.inf] = v; });
+
+/* Which past? Choose by the time marker.
+   [sentence with ___, correct, wrong-tense form, present form, infinitive, english, why] */
+var WHICH_PAST_QS = [
+["Ayer yo ___ un pez en el mar","pesqué","he pescado","pesco","pescar","Yesterday I caught a fish in the sea","Ayer is a finished moment, so indefinido."],
+["Hoy yo ___ dos peces","he pescado","pesqué","pesco","pescar","Today I have caught two fish","Hoy is still connected to now, so perfecto."],
+["La semana pasada nosotros ___ a la playa","fuimos","hemos ido","vamos","ir","Last week we went to the beach","La semana pasada is finished time, so indefinido."],
+["¿Alguna vez ___ una barracuda?","has pescado","pescaste","pescas","pescar","Have you ever caught a barracuda?","Alguna vez (ever) is experience, so perfecto."],
+["El mes pasado yo ___ una clase con Ima","tuve","he tenido","tengo","tener","Last month I had a class with Ima","El mes pasado is finished time, so indefinido."],
+["Todavía no ___ la cena","he cocinado","cociné","cocino","cocinar","I have not cooked dinner yet","Todavía no (not yet) goes with perfecto."],
+["Ayer ella ___ mucho en la fiesta","bailó","ha bailado","baila","bailar","Yesterday she danced a lot at the party","Ayer is a finished moment, so indefinido."],
+["Ya ___ en el teatro","he cantado","canté","canto","cantar","I have already sung in the theatre","Ya (already) goes with perfecto."],
+["En 1991 yo ___ en Inglaterra","viví","he vivido","vivo","vivir","In 1991 I lived in England","En 1991 is a finished moment, so indefinido."],
+["Nunca ___ a México","he viajado","viajé","viajo","viajar","I have never travelled to Mexico","Nunca (never) is experience, so perfecto."],
+["La semana pasada él ___ la verdad","dijo","ha dicho","dice","decir","Last week he told the truth","La semana pasada is finished time, so indefinido."],
+["Hoy ___ mucho","he comido","comí","como","comer","Today I have eaten a lot","Hoy is still connected to now, so perfecto."],
+["Ayer tú ___ la puerta","abriste","has abierto","abres","abrir","Yesterday you opened the door","Ayer is a finished moment, so indefinido."],
+["¿Ya ___ el mar hoy?","has visto","viste","ves","ver","Have you seen the sea today already?","Ya and hoy go with perfecto."],
+["El mes pasado ellos ___ la casa","vendieron","han vendido","venden","vender","Last month they sold the house","El mes pasado is finished time, so indefinido."],
+["Esta mañana yo ___ temprano","me he levantado","me levanté","me levanto","levantarse","This morning I have got up early","Esta mañana is still part of today, so perfecto."]
+];
+
+/* Past-tense build-a-sentence pool */
+var PAST_SENTENCES = [
+["Ayer fui a pescar pero no pesqué nada","Yesterday I went fishing but I caught nothing"],
+["Hoy he pescado dos peces en el mar","Today I have caught two fish in the sea"],
+["La semana pasada tuve una clase con Ima","Last week I had a class with Ima"],
+["Ya he comido pero todavía tengo hambre","I have already eaten but I am still hungry"],
+["Ayer trabajé mucho y después descansé en casa","Yesterday I worked a lot and afterwards I rested at home"],
+["Nunca he viajado a México con mi familia","I have never travelled to Mexico with my family"],
+["El mes pasado viajamos a España en avión","Last month we travelled to Spain by plane"],
+["Hoy he aprendido mucho en la clase","Today I have learned a lot in the class"],
+["Ayer ella cocinó y nosotros comimos juntos","Yesterday she cooked and we ate together"],
+["Llevo viviendo en Tenerife seis años","I have been living in Tenerife for six years"],
+["Llevo trabajando todo el día y estoy cansado","I have been working all day and I am tired"],
+["Todavía no he hecho la tarea de español","I have not done the Spanish homework yet"]
+];
+
 /* ---------- Daily seed ---------- */
 function todayKey(){
   var d = new Date();
@@ -545,8 +727,8 @@ function buildQuestions(){
   var rng = mulberry32(hashSeed("spanish-daily-" + todayKey()));
   var qs = [];
 
-  /* 4 conjugation questions */
-  var verbPick = shuffled(VERBS, rng).slice(0,4);
+  /* 1 present-tense conjugation question */
+  var verbPick = shuffled(VERBS, rng).slice(0,1);
   verbPick.forEach(function(v){
     var person = Math.floor(rng()*6);
     var correct = v.forms[person];
@@ -563,8 +745,86 @@ function buildQuestions(){
     });
   });
 
-  /* 4 build-a-sentence (word tiles) */
-  var sentPick = shuffled(SENTENCES, rng).slice(0,4);
+  /* 1 pretérito indefinido form question */
+  (function(){
+    var pool = INDEF_REGULAR.concat(Object.keys(INDEF_IRR));
+    var inf = shuffled(pool, rng)[0];
+    var v = VERB_BY_INF[inf];
+    var forms = indefinidoForms(inf);
+    var person = Math.floor(rng()*6);
+    var correct = forms[person];
+    var others = shuffled(forms.filter(function(f){ return f !== correct; }), rng).slice(0,3);
+    qs.push({
+      type:"conj",
+      kind:"Pretérito indefinido",
+      prompt:"Choose the past-simple form",
+      subHTML:"<span class='es'>Ayer " + PERSONS[person] + " <span class='blank'>&nbsp;</span></span> &nbsp;·&nbsp; " + inf + " (" + v.meaning + ")",
+      options: shuffled([correct].concat(others), rng),
+      answer: correct,
+      explain: "Ayer " + PERSONS[person] + " " + correct + " — indefinido of " + inf + " (" + v.meaning.replace(/^to /,"") + "). Ayer is a finished moment.",
+      reviewQ: "Ayer " + PERSONS[person] + " ___ (" + inf + ", indefinido)"
+    });
+  })();
+
+  /* 1 perfecto compuesto or llevar + gerundio question */
+  (function(){
+    var person = Math.floor(rng()*6);
+    if(rng() < 0.5){
+      var inf = shuffled(PERFECTO_VERBS, rng)[0];
+      var v = VERB_BY_INF[inf];
+      var part = participle(inf);
+      var correct = HABER[person] + " " + part;
+      var others = shuffled(HABER.filter(function(h){ return h !== HABER[person]; }), rng)
+        .slice(0,2).map(function(h){ return h + " " + part; });
+      var wrongPart = HABER[person] + " " + (inf.slice(-2) === "ar" ? inf.slice(0,-2) + "ido" : inf.slice(0,-2) + "ado");
+      if(wrongPart !== correct) others.push(wrongPart);
+      qs.push({
+        type:"conj",
+        kind:"Pretérito perfecto",
+        prompt:"Choose the have-done form",
+        subHTML:"<span class='es'>Hoy " + PERSONS[person] + " <span class='blank'>&nbsp;</span></span> &nbsp;·&nbsp; " + inf + " (" + v.meaning + ")",
+        options: shuffled([correct].concat(others.slice(0,3)), rng),
+        answer: correct,
+        explain: "Hoy " + PERSONS[person] + " " + correct + " — haber (" + HABER[person] + ") + " + part + ".",
+        reviewQ: "Hoy " + PERSONS[person] + " ___ (" + inf + ", perfecto)"
+      });
+    } else {
+      var g = shuffled(GERUNDS, rng)[0];
+      var v2 = VERB_BY_INF[g[0]];
+      var correct2 = LLEVAR[person] + " " + g[1];
+      var others2 = shuffled(LLEVAR.filter(function(l){ return l !== LLEVAR[person]; }), rng)
+        .slice(0,2).map(function(l){ return l + " " + g[1]; });
+      others2.push(LLEVAR[person] + " " + g[0]);
+      qs.push({
+        type:"conj",
+        kind:"Llevar + gerundio",
+        prompt:"Choose the have-been-doing form",
+        subHTML:"<span class='es'>" + PERSONS[person] + " <span class='blank'>&nbsp;</span> todo el día</span> &nbsp;·&nbsp; " + g[0] + " (" + v2.meaning + ")",
+        options: shuffled([correct2].concat(others2), rng),
+        answer: correct2,
+        explain: PERSONS[person] + " " + correct2 + " todo el día — llevar + gerundio (" + g[1] + "), from " + g[0] + " (" + v2.meaning + ").",
+        reviewQ: PERSONS[person] + " ___ todo el día (" + g[0] + ", llevar + gerundio)"
+      });
+    }
+  })();
+
+  /* 2 which-past questions (choose by time marker) */
+  shuffled(WHICH_PAST_QS, rng).slice(0,2).forEach(function(w){
+    qs.push({
+      type:"join",
+      kind:"Which past?",
+      prompt:"Indefinido or perfecto?",
+      subHTML:"<span class='es'>" + w[0].replace("___","<span class='blank'>&nbsp;</span>") + "</span><br>“" + w[5] + "”",
+      options: shuffled([w[1], w[2], w[3], w[4]], rng),
+      answer: w[1],
+      explain: "“" + w[0].replace("___", w[1]) + ".” — " + w[5] + ". " + w[6],
+      reviewQ: w[0] + " (" + w[4] + ")"
+    });
+  });
+
+  /* 3 build-a-sentence (word tiles): 1 past-tense + 2 general */
+  var sentPick = shuffled(PAST_SENTENCES, rng).slice(0,1)
+    .concat(shuffled(SENTENCES, rng).slice(0,2));
   sentPick.forEach(function(s){
     var tokens = s[0].split(" ");
     var lower = tokens.map(function(t){ return t.toLowerCase(); });
@@ -630,8 +890,8 @@ function startQuiz(){
 function renderQuestion(){
   var q = questions[idx];
   selected = null; placed = []; checked = false;
-  $("progressFill").style.width = (idx / questions.length * 100) + "%";
-  $("progressBar").setAttribute("aria-valuenow", idx);
+  $("progressFill").style.width = ((idx+1) / questions.length * 100) + "%";
+  $("progressBar").setAttribute("aria-valuenow", idx+1);
   $("qCount").textContent = (idx+1) + " / " + questions.length;
   $("scorePill").textContent = "★ " + score;
   $("qKind").textContent = q.kind;
@@ -708,7 +968,8 @@ function renderPlaced(){
     });
     zone.appendChild(b);
   });
-  $("checkBtn").disabled = placed.length === 0;
+  var q = questions[idx];
+  $("checkBtn").disabled = !(q && q.type === "tiles" && placed.length === q.tokens.length);
 }
 function clearTiles(){
   if(checked) return;
