@@ -271,11 +271,12 @@ footer{text-align:center;color:var(--muted);font-weight:700;margin-top:40px;font
     <h2 id="resultsTitle">¡Muy bien!</h2>
     <p class="big-score" id="resultsScore"></p>
     <div class="result-actions">
-      <button class="btn" id="copyScoreBtn" type="button">Copy my score</button>
+      <button class="btn" id="keepGoingBtn" type="button">Keep going — 10 more</button>
+      <button class="btn ghost" id="copyScoreBtn" type="button">Copy my score</button>
       <button class="btn ghost" id="againBtn" type="button">Play today's again</button>
       <button class="btn ghost" id="homeBtn" type="button">Back to start</button>
     </div>
-    <p class="small-note">Copy your score and send it to a friend — then challenge them to beat it on today's set.</p>
+    <p class="small-note" id="resultsNote">Copy your score and send it to a friend — then challenge them to beat it on today's set.</p>
     <div class="review">
       <h3>Your answers</h3>
       <div id="reviewList"></div>
@@ -723,8 +724,8 @@ function shuffled(arr, rng){
   return a;
 }
 
-function buildQuestions(){
-  var rng = mulberry32(hashSeed("spanish-daily-" + todayKey()));
+function buildQuestions(seedLabel){
+  var rng = mulberry32(hashSeed(seedLabel || ("spanish-daily-" + todayKey())));
   var qs = [];
 
   /* 1 present-tense conjugation question */
@@ -865,9 +866,27 @@ function buildQuestions(){
   return shuffled(qs, rng);
 }
 
+/* ---------- Extra rounds (keep going) ---------- */
+var seenKeys = {};
+var extraCounter = 0;
+function questionKey(q){ return q.kind + "|" + q.reviewQ + "|" + q.answer; }
+function markSeen(qs){ qs.forEach(function(q){ seenKeys[questionKey(q)] = true; }); }
+function buildExtraQuestions(){
+  var best = null, bestOverlap = Infinity;
+  for(var attempt = 0; attempt < 300; attempt++){
+    extraCounter++;
+    var qs = buildQuestions("spanish-extra-" + Date.now() + "-" + extraCounter + "-" +
+      Math.floor(Math.random() * 1e9));
+    var overlap = qs.filter(function(q){ return seenKeys[questionKey(q)]; }).length;
+    if(overlap < bestOverlap){ best = qs; bestOverlap = overlap; }
+    if(bestOverlap === 0) break;
+  }
+  return best;
+}
+
 /* ---------- Quiz state & UI ---------- */
 var questions = buildQuestions();
-var idx = 0, score = 0, selected = null, placed = [], checked = false, results = [];
+var idx = 0, score = 0, selected = null, placed = [], checked = false, results = [], round = 0;
 
 var $ = function(id){ return document.getElementById(id); };
 var homeCard=$("homeCard"), quizCard=$("quizCard"), resultsCard=$("resultsCard");
@@ -881,7 +900,19 @@ function show(card){
 }
 
 function startQuiz(){
+  round = 0;
+  seenKeys = {};
   questions = buildQuestions();
+  markSeen(questions);
+  idx = 0; score = 0; results = [];
+  show(quizCard);
+  renderQuestion();
+}
+
+function keepGoing(){
+  round++;
+  questions = buildExtraQuestions();
+  markSeen(questions);
   idx = 0; score = 0; results = [];
   show(quizCard);
   renderQuestion();
@@ -894,7 +925,7 @@ function renderQuestion(){
   $("progressBar").setAttribute("aria-valuenow", idx+1);
   $("qCount").textContent = (idx+1) + " / " + questions.length;
   $("scorePill").textContent = "★ " + score;
-  $("qKind").textContent = q.kind;
+  $("qKind").textContent = (round ? "Extra round " + round + " · " : "") + q.kind;
   $("qPrompt").textContent = q.prompt;
   $("qSub").innerHTML = q.subHTML;
   var fb = $("feedback"); fb.className = "feedback";
@@ -1032,7 +1063,12 @@ function showResults(){
     score >= 8 ? "¡Muy bien!" :
     score >= 6 ? "¡Bien hecho!" :
     score >= 4 ? "¡Buen intento!" : "¡A practicar!";
-  $("resultsScore").textContent = "You scored " + score + " out of " + total + " on today's challenge.";
+  $("resultsScore").textContent = round
+    ? "You scored " + score + " out of " + total + " on extra round " + round + "."
+    : "You scored " + score + " out of " + total + " on today's challenge.";
+  $("resultsNote").textContent = round
+    ? "Feeling it? Keep going for another fresh 10 — or head back to today's set."
+    : "Copy your score and send it to a friend — then challenge them to beat it on today's set.";
   var list = $("reviewList");
   list.innerHTML = "";
   results.forEach(function(r){
@@ -1057,8 +1093,10 @@ function copyScore(){
   var stars = score >= 9 ? 3 : score >= 7 ? 2 : score >= 5 ? 1 : 0;
   var starStr = "★★★".slice(0,stars) + "☆☆☆".slice(0,3-stars);
   var dateStr = new Date().toLocaleDateString("en-GB",{day:"numeric",month:"long"});
-  var text = "Spanish Daily Challenge — " + dateStr + "\nI scored " + score + "/10 " + starStr +
-    "\nCan you beat me on today's 10 questions?";
+  var text = round
+    ? "Spanish Daily Challenge — extra round " + round + "\nI scored " + score + "/10 " + starStr
+    : "Spanish Daily Challenge — " + dateStr + "\nI scored " + score + "/10 " + starStr +
+      "\nCan you beat me on today's 10 questions?";
   function done(){ toast("Score copied — send it to a friend!"); }
   function fallback(){
     var ta = document.createElement("textarea");
@@ -1077,6 +1115,7 @@ $("startBtn").addEventListener("click", startQuiz);
 $("checkBtn").addEventListener("click", checkAnswer);
 $("nextBtn").addEventListener("click", nextQuestion);
 $("againBtn").addEventListener("click", startQuiz);
+$("keepGoingBtn").addEventListener("click", keepGoing);
 $("homeBtn").addEventListener("click", function(){ show(homeCard); });
 $("copyScoreBtn").addEventListener("click", copyScore);
 
